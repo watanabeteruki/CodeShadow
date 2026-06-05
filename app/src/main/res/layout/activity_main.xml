@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1E1E1E"
+    android:padding="16dp"
+    tools:context="jp.kit.codeshadow.MainActivity"
+    android:focusableInTouchMode="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:id="@+id/tv_score"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="SCORE: 1000"
+            android:textColor="#F8F8F2"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_miss"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MISS: 0"
+            android:textColor="#FF5555"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="【なぞり打ちモード】"
+        android:textColor="#8BE9FD"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#282A36"
+        android:padding="16dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tv_back_layer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textSize="22sp"
+                android:lineSpacingExtra="8dp"
+                android:textColor="#6272A4"
+                android:alpha="0.4" /> <TextView
+                android:id="@+id/tv_front_layer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textSize="22sp"
+                android:lineSpacingExtra="8dp"
+                android:textColor="#F8F8F2" />
+
+        </FrameLayout>
+    </ScrollView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="▼ 仮想ターミナル出力"
+        android:textColor="#50FA7B"
+        android:textSize="14sp"
+        android:fontFamily="monospace" />
+
+    <TextView
+        android:id="@+id/tv_terminal"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="8dp"
+        android:background="#000000"
+        android:textColor="#F8F8F2"
+        android:padding="12dp"
+        android:fontFamily="monospace"
+        android:text="$ 実行待ち..." />
+
+    <EditText
+        android:id="@+id/et_key_handler"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:background="@null"
+        android:textColor="@android:color/transparent"
+        android:cursorVisible="false"
+        android:importantForAutofill="no"
+        android:inputType="textVisiblePassword|textNoSuggestions" />
+
+</LinearLayout>
