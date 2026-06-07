@@ -51,6 +51,10 @@ public class TypingEngine {
         return this.currentScore;
     }
 
+    public int getCurrentPos() {
+        return this.currentPos;
+    }
+
     public boolean isStageCleared() {
         return this.currentPos >= targetText.length();
     }
@@ -77,5 +81,11 @@ public class TypingEngine {
         }
 
         return builder;
+    }
+    // ★追加：時間経過でスコアを1減算する（0未満にはならない）
+    public void elapseScore() {
+        if (this.currentScore > 0) {
+            this.currentScore--;
+        }
     }
 }

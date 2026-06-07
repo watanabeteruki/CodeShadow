@@ -9,6 +9,8 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+        // ↓↓ ★この1行を追加して、Chaquopyのダウンロード元を教えます ↓↓
+        maven { url = uri("https://chaquo.com/maven") }
     }
 }
 dependencyResolutionManagement {
@@ -16,6 +18,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // ↓↓ ★ここにも追加 ↓↓
+        maven { url = uri("https://chaquo.com/maven") }
     }
 }
 

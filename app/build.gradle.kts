@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.chaquo.python") version "17.0.0"
 }
 
 android {
@@ -14,6 +15,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        ndk {
+            abiFilters += listOf("x86", "x86_64", "armeabi-v7a", "arm64-v8a")
+        }
     }
 
     buildTypes {
@@ -28,6 +32,19 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = "3.11" // アプリに組み込むPythonのバージョン
+
+        buildPython("C:\\Users\\wattp\\AppData\\Local\\Programs\\Python\\Python311\\python.exe")
+
+        pip {
+            install("numpy")
+            install("matplotlib")
+        }
     }
 }
 

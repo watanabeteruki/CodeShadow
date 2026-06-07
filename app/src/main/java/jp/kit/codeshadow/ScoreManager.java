@@ -32,11 +32,11 @@ public class ScoreManager {
         double durationSec = (System.currentTimeMillis() - this.startTime) / 1000.0;
         if (durationSec == 0) durationSec = 0.1;
 
-        int wpm = (int) Math.round((totalChars / durationSec) * 60);
-        int accuracy = (int) Math.round(((double)(totalChars - this.missCount) / totalChars) * 100);
+        // 1分間あたりの入力文字数（CPM）を計算
+        int cpm = (int) Math.round((totalChars / durationSec) * 60);
+        int accuracy = (int) Math.round(((double) (totalChars - this.missCount) / totalChars) * 100);
         if (accuracy < 0) accuracy = 0;
 
-        // 最もミスしたキーの特定
         char worstKey = ' ';
         int maxMiss = 0;
         for (Map.Entry<Character, Integer> entry : missKeysMap.entrySet()) {
@@ -48,7 +48,7 @@ public class ScoreManager {
 
         StringBuilder report = new StringBuilder();
         report.append("クリアタイム: ").append(String.format("%.1f", durationSec)).append(" 秒\n");
-        report.append("タイピング速度: ").append(wpm).append(" WPM\n");
+        report.append("タイピング速度: ").append(cpm).append(" 文字 / 分\n"); // ★単位を分かりやすく変更
         report.append("正確性: ").append(accuracy).append(" %\n");
         report.append("最終スコア: ").append(finalScore).append(" 点\n");
         report.append("最も苦戦したキー: ");
